@@ -1,0 +1,6 @@
+#demo-feedback[hidden] { display:none; }
+#demo-feedback-dialog { max-width:min(30rem,calc(100vw - 2rem)); }
+#demo-feedback-dialog label { display:grid; gap:.4rem; margin-block:.9rem; }
+#demo-feedback-dialog textarea { box-sizing:border-box; width:100%; resize:vertical; }
+#demo-feedback-dialog [role=status]:empty { display:none; }
+#demo-analytics-note { margin:.75rem 1rem; font-size:.8rem; color:inherit; opacity:.85; }

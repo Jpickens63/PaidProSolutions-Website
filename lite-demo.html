@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Try PAIDPRO CLIENT LITE: Time Card, dependency-aware Project Gantt planning, and Excel export in one browser workspace."><meta name="application-version" content="0.1.0-preview.7"><title>PAIDPRO CLIENT LITE | PAIDPRO Solutions</title><link rel="icon" href="favicon.png"><link rel="stylesheet" href="lite-demo.css?v=0.1.0-preview.7"><script src="lite-store.js?v=0.1.0-preview.7" defer></script><script src="task-scheduler.js?v=0.1.0-preview.7" defer></script><script src="gantt-hours.js?v=0.1.0-preview.7" defer></script><script src="lite-demo.js?v=0.1.0-preview.7" defer></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Try PAIDPRO CLIENT LITE: Time Card, dependency-aware Project Gantt planning, and Excel export in one browser workspace."><meta name="application-version" content="0.1.0-preview.7"><title>PAIDPRO CLIENT LITE | PAIDPRO Solutions</title><link rel="icon" href="favicon.png"><link rel="stylesheet" href="lite-demo.css?v=0.1.0-preview.7"><script src="lite-store.js?v=0.1.0-preview.7" defer></script><script src="task-scheduler.js?v=0.1.0-preview.7" defer></script><script src="gantt-hours.js?v=0.1.0-preview.7" defer></script><script src="lite-demo.js?v=0.1.0-preview.7" defer></script><link rel="stylesheet" href="lite-demo-analytics.css?v=1"><script src="lite-demo-analytics.js?v=1" defer></script></head>
 <body>
-<aside class="demo-note"><a href="index.html#time-management">← Time Management</a><span>Browser example · tasks and time stay on this device · not a company login</span><button id="reset">Reset example</button></aside>
+<aside class="demo-note"><a id="demo-exit" href="index.html#time-management">← Time Management</a><span>Browser example · tasks and time stay on this device · not a company login</span><button id="demo-feedback" type="button" hidden>Feedback</button><button id="reset">Reset example</button></aside>
 <p id="workspace-warning" role="alert" hidden></p>
 <main class="client">
 <nav class="menu"><button disabled title="AI agents require full PAIDPRO">AI</button><button id="help">Help</button><button id="properties">Properties</button></nav>
@@ -18,4 +18,23 @@
 <dialog id="editor"><form id="task-form"><h2 id="editor-title">Add Task</h2><p class="task-number-preview">Task number <output id="task-number">TASK-001</output></p><label>Project code<input id="project-code" required maxlength="60" list="project-options"></label><datalist id="project-options"></datalist><label>Project name<input id="project-name" required maxlength="150"></label><label>Milestone<input id="milestone" required maxlength="150" list="milestone-options"></label><datalist id="milestone-options"></datalist><label>Task name<input id="task-name" required maxlength="150" placeholder="Describe the work clearly"></label><label>Description<input id="description" maxlength="2000"></label><label>Estimated hours<input id="estimate" type="number" min="0.01" max="100000" step="0.01" required></label><label>Priority<select id="priority"><option value="low">Low</option><option value="normal">Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select></label><label>Depends on task<select id="depends-on"><option value="">No dependency</option></select></label><div class="schedule-mode"><button type="button" class="toggle" id="schedule-mode" role="switch" aria-checked="true" aria-describedby="schedule-mode-note"><span></span></button><b id="schedule-mode-label">Auto Schedule</b><small id="schedule-mode-note">The Scheduler assigns this date and moves the task around manual work and prerequisites.</small></div><div class="dates"><label>Scheduled Date<input id="start" type="date" disabled></label><label>Complete by<input id="due" type="date" required></label></div><p>Resource: Example User · single Lite owner</p><div class="dialog-actions"><button type="button" id="cancel">Cancel</button><button type="submit">Save Task</button></div></form></dialog>
 <div id="context" role="menu" hidden><button data-action="add">Add Task</button><button data-action="edit">Edit Task Properties</button><button data-action="stop">Stop Timer</button><button data-action="complete">Complete Task</button><button class="danger-action" data-action="delete">Delete Task</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<dialog id="demo-feedback-dialog" aria-labelledby="demo-feedback-title">
+  <form id="demo-feedback-form">
+    <h2 id="demo-feedback-title">How was the demo?</h2>
+    <p>Optional. Feedback goes privately to PAIDPRO, not to a public reviews page.</p>
+    <label>Rating
+      <select name="rating" required>
+        <option value="">Choose a rating</option><option value="5">5 — Very useful</option>
+        <option value="4">4 — Useful</option><option value="3">3 — OK</option>
+        <option value="2">2 — Hard to use</option><option value="1">1 — Not useful</option>
+      </select>
+    </label>
+    <label>What would you change?
+      <textarea name="comment" maxlength="600" rows="3" placeholder="Please leave out names and customer or project details."></textarea>
+    </label>
+    <p role="status" aria-live="polite"></p>
+    <div class="dialog-actions"><button type="button" data-skip>Skip</button><button type="submit">Send feedback</button></div>
+  </form>
+</dialog>
+<p id="demo-analytics-note">PAIDPRO measures anonymous demo opens and active use. Your tasks and clockings are not collected.</p>
 </body></html>

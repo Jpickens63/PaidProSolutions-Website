@@ -165,3 +165,22 @@ data or claiming a save. Modules still share their session-only state when stora
 is blocked. Cross-tab updates use the same shared workspace; stale edits are
 rejected with a retry warning instead of overwriting newer saved changes.
 The demo is not a substitute for backed-up business records.
+
+## Time Management Demo analytics
+
+The existing Cloudflare Pages project uses the production D1 binding DEMO_DB,
+with schema in demo-analytics.sql. The endpoint accepts only bounded writes.
+Read daily counts and average active seconds in the signed-in D1 console:
+
+    SELECT * FROM lite_demo_daily ORDER BY day_utc DESC LIMIT 30;
+
+Read private feedback:
+
+    SELECT datetime(submitted_at,'unixepoch') AS submitted_utc, rating, comment
+    FROM lite_demo_feedback ORDER BY submitted_at DESC LIMIT 50;
+
+Demo opens count tab sessions, not distinct people. Active time starts after
+interaction, pauses when the page is hidden or after 30 seconds without input,
+and is capped at two hours per session. No workspace, account, clocking or task
+data is submitted. The return link offers optional feedback after interaction;
+closing a tab or navigating with browser controls is not blocked or intercepted.
